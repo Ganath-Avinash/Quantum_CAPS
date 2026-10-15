@@ -3,16 +3,17 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Qiskit](https://img.shields.io/badge/Qiskit-Quantum-6929C4?logo=qiskit&logoColor=white)](https://www.ibm.com/quantum/qiskit)
 [![Three.js](https://img.shields.io/badge/Three.js-3D_WebGL-000000?logo=threedotjs&logoColor=white)](https://threejs.org)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![Docker](https://img.shields.io/badge/Docker-Microservices-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
 
 **QxLabs** is a modern, high-performance quantum computing sandbox designed for intuitive experimentation, simulation, and hardware dispatch. Design and simulate multi-qubit circuits with Qiskit Aer, dispatch jobs to real quantum processors via QRoute, and master quantum state mechanics with an interactive 3D Bloch sphere.
 
 ---
 
-## The Three Pillars of QxLabs
+## 🚀 The Three Pillars of QxLabs
 
 ### 1. Quantum Playground (`/playground`)
 - **Drag-and-Drop Circuit Canvas:** Visual workspace to build multi-qubit quantum circuits using standard gates (H, X, Y, Z, S, T, Rx, Ry, Rz, CNOT, CZ, SWAP).
@@ -36,23 +37,25 @@
 
 ---
 
-##  Additional Features
+## 🎯 Additional Features
 
 - **Quantum Gate Puzzles (`/puzzles`):** Interactive challenges testing quantum intuition (Match the Gate, State Target transformation).
 - **Quantum Gate Library (`/quantum-library`):** Complete reference encyclopedia detailing unitary matrices, Dirac bra-ket notations, formulas, and practical use cases.
 - **qBook Notebook (`/qbook`):** Multi-cell interactive Python & Qiskit notebook running over WebSockets against an isolated Jupyter kernel service.
 - **qStudio Engine:** AI-powered multimedia educational synthesis (presentation slides, Manim animations, podcasts, and source-grounded RAG).
+- **Algorithm Explorer (`/algorithms`):** Catalog of canonical quantum algorithms (Grover's, Shor's, etc.) with theory and interactive demos.
+- **Course Platform:** Full course management system with learner/educator roles, learning streaks, badges, XP, and roadmaps.
 
 ---
 
-##  Architecture Overview
+## 🏗️ Architecture Overview
 
 ```mermaid
 flowchart TB
     FE["Frontend (React + Vite)<br/>Port 5173"]
     API["FastAPI Backend<br/>Port 8000"]
     MONGO[("MongoDB Atlas")]
-    
+
     subgraph Microservices ["Docker Satellite Microservices (Local)"]
         IQM["iqm_service (Port 8082)<br/>IQM Resonance Client"]
         NBS["notebook_service (Port 8081)<br/>Jupyter ipykernel Runner"]
@@ -73,52 +76,371 @@ flowchart TB
 
 ---
 
-##  Quick Start & Local Setup
+## 📂 Project Structure
 
-### Prerequisites
-- **Node.js** (v18+)
-- **Python** (v3.9+)
-- **Docker** (optional, only needed for local microservices)
+```
+QxLabs/
+├── frontend/                  # React 19 + Vite SPA (TypeScript, Tailwind, Shadcn UI)
+│   ├── src/
+│   │   ├── pages/             # Route-level page components
+│   │   ├── modules/           # Feature modules (gates-playground, qbook, qroute, qstudio, etc.)
+│   │   ├── components/        # Shared UI components
+│   │   ├── api/               # API client functions
+│   │   ├── context/           # React context providers
+│   │   ├── hooks/             # Custom React hooks
+│   │   └── lib/               # Utility libraries
+│   ├── .env.example           # Environment template
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── backend/                   # FastAPI monolith (Python 3.11)
+│   ├── main.py                # App entrypoint + lifespan + router registration
+│   ├── routers/               # 30+ API route modules
+│   ├── services/              # Business logic services
+│   ├── ai/                    # Multi-provider AI Gateway (Groq, Gemini, Mistral, etc.)
+│   ├── rag/                   # RAG pipeline (ChromaDB + embeddings)
+│   ├── models/                # Pydantic request/response models
+│   ├── auth.py                # Firebase token verification
+│   ├── database.py            # MongoDB Atlas connection
+│   ├── .env.example           # Environment template (150 lines, fully documented)
+│   └── requirements.txt       # Python dependencies
+│
+├── qstudio_service/           # 🐳 Dockerized – Video/Audio/Slides/Manim render pipeline
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── .env.example
+│   └── pipeline*.py           # Media generation pipelines
+│
+├── notebook_service/          # 🐳 Dockerized – Jupyter ipykernel runner for qBook
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── .env.example
+│   └── kernel_manager.py      # Kernel pool management
+│
+├── iqm_service/               # 🐳 Dockerized – IQM Resonance hardware adapter
+│   ├── Dockerfile
+│   ├── docker-compose.yml
+│   ├── .env.example
+│   └── iqm_client.py          # IQM Resonance API wrapper
+│
+├── docker-compose.yml         # Root-level unified compose for ALL 3 microservices
+├── start-demo-tunnel.ps1      # One-click Cloudflare Tunnel demo launcher
+└── DESIGN_SYSTEM.md           # Canonical design system reference
+```
 
-### 1. Backend Setup
+---
+
+## 💻 Prerequisites
+
+Before setting up the project, ensure you have the following installed:
+
+| Tool | Version | Required For | Install Link |
+|------|---------|-------------|--------------|
+| **Node.js** | v18+ | Frontend | [nodejs.org](https://nodejs.org) |
+| **Python** | 3.11 | Backend | [python.org](https://www.python.org/downloads/) |
+| **Git** | Latest | Version control | [git-scm.com](https://git-scm.com) |
+| **Docker Desktop** | Latest | Microservices (optional) | [docker.com](https://www.docker.com/products/docker-desktop) |
+
+You'll also need accounts/credentials for:
+- **MongoDB Atlas** — free tier works ([mongodb.com/atlas](https://www.mongodb.com/atlas))
+- **Firebase** — for authentication ([firebase.google.com](https://firebase.google.com))
+- **At least one AI provider** — Groq (free tier), Gemini, Mistral, etc.
+
+---
+
+## ⚡ Quick Start (Local Setup)
+
+### Step 0 — Clone the Repository
+
+```bash
+git clone https://github.com/Ganath-Avinash/Quantum_CAPS.git
+cd Quantum_CAPS
+```
+
+---
+
+### Step 1 — Backend Setup (FastAPI)
+
+Open a terminal:
+
 ```bash
 cd backend
+```
+
+**Create and activate a virtual environment:**
+
+```bash
 python -m venv venv
 
-# On Windows:
+# Windows (PowerShell):
 .\venv\Scripts\Activate
-# On macOS/Linux:
-# source venv/bin/activate
 
+# macOS / Linux:
+source venv/bin/activate
+```
+
+**Install dependencies:**
+
+```bash
 pip install -r requirements.txt
+```
+
+**Configure environment variables:**
+
+```bash
+# Windows:
+copy .env.example .env
+
+# macOS / Linux:
+cp .env.example .env
+```
+
+Open `backend/.env` and fill in the **required** values:
+
+| Variable | Description |
+|----------|-------------|
+| `MONGODB_URI` | Your MongoDB Atlas connection string |
+| `FIREBASE_SERVICE_ACCOUNT_PATH` | Absolute path to your Firebase Admin SDK JSON file |
+| At least one of: `GROQ_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY` | API key for AI features |
+
+> **Note:** All other variables (Backblaze B2, LiveKit, SMTP, quantum hardware API keys) are **optional** — the app runs without them; only the features that depend on them will be unavailable.
+
+**Start the backend server:**
+
+```bash
 uvicorn main:app --reload --port 8000
 ```
 
-### 2. Frontend Setup
+The API will be running at **`http://localhost:8000`**. Verify with:
+
+```bash
+curl http://localhost:8000/health
+# Expected: {"status": "healthy"}
+```
+
+---
+
+### Step 2 — Frontend Setup (React + Vite)
+
+Open a **new terminal**:
+
 ```bash
 cd frontend
+```
+
+**Configure environment variables:**
+
+```bash
+# Windows:
+copy .env.example .env
+
+# macOS / Linux:
+cp .env.example .env
+```
+
+Open `frontend/.env` and fill in:
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `VITE_API_URL` | Backend API URL | `http://127.0.0.1:8000` |
+| `VITE_FIREBASE_API_KEY` | Firebase Web API key | *(required)* |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase auth domain | *(required)* |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project ID | *(required)* |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase storage bucket | *(required)* |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender ID | *(required)* |
+| `VITE_FIREBASE_APP_ID` | Firebase app ID | *(required)* |
+| `VITE_QBOOK_SERVICE_URL` | qBook WebSocket URL | `ws://127.0.0.1:8081` |
+
+**Install dependencies and start:**
+
+```bash
 npm install --legacy-peer-deps
 npm run dev
 ```
-The app will be running at `http://localhost:5173`.
 
-### 3. Demo Credentials
-For instant access without signing up:
-- **Email:** `demo@qxlabs.ai`
-- **Password:** `quantum123`
+> **Important:** Use `--legacy-peer-deps` due to React 19 peer dependency conflicts.
+
+The app will be running at **`http://localhost:5173`**.
+
+---
+
+### Step 3 — Demo Credentials (Instant Access)
+
+For instant access without configuring Firebase from scratch:
+
+| Field | Value |
+|-------|-------|
+| **Email** | `demo@qxlabs.ai` |
+| **Password** | `quantum123` |
+
 *(Or create a new account via the `/signup` screen)*
 
 ---
 
-##  Tech Stack
+### Step 4 — Satellite Microservices (Optional, Docker-based)
 
-- **Frontend:** React 19, TypeScript, Tailwind CSS, Shadcn UI, Three.js / React Three Fiber, Monaco Editor, Lucide Icons.
-- **Backend:** FastAPI (Python), Qiskit, Qiskit Aer, OpenQASM.
-- **Database & Auth:** MongoDB Atlas, Native JWT authentication.
-- **AI Gateway:** Failover routing across Groq, Gemini, Mistral, NVIDIA NIM, Kimi, and Z.AI with ChromaDB embeddings.
-- **Microservices:** Docker, `iqm-client[qiskit]`, `ipykernel`, `Playwright`, `Manim`, `ffmpeg`.
+The three satellite microservices are **only needed** for specific features. The core app (Playground, QRoute mock devices, Bloch Sphere, Puzzles, Library) works without them.
+
+| Service | Port | Required For |
+|---------|------|-------------|
+| `qstudio_service` | 8080 | qStudio video/audio/slides/animation generation |
+| `notebook_service` | 8081 | qBook interactive notebook cells |
+| `iqm_service` | 8082 | QRoute → IQM Resonance real hardware dispatch |
+
+#### Option A — Run all three at once (from repo root)
+
+Each service needs its own `.env` file first:
+
+```bash
+# Copy env templates
+copy qstudio_service\.env.example qstudio_service\.env
+copy notebook_service\.env.example notebook_service\.env
+copy iqm_service\.env.example iqm_service\.env
+```
+
+Fill in the required values in each `.env` (see tables below), then:
+
+```bash
+docker compose up --build -d
+```
+
+#### Option B — Run a single service
+
+```bash
+cd notebook_service
+copy .env.example .env
+# Edit .env...
+docker compose up --build -d
+```
+
+#### Microservice Environment Variables
+
+**`notebook_service/.env`** (minimal):
+
+| Variable | Description |
+|----------|-------------|
+| `QBOOK_SERVICE_SECRET` | Must match `QBOOK_SERVICE_SECRET` in `backend/.env` |
+
+**`qstudio_service/.env`** (requires AI + storage):
+
+| Variable | Description |
+|----------|-------------|
+| `MONGODB_URI` | Same MongoDB URI as backend |
+| `B2_ENDPOINT` | Backblaze B2 S3-compatible endpoint |
+| `B2_KEY_ID` | Backblaze B2 application key ID |
+| `B2_APPLICATION_KEY` | Backblaze B2 application key |
+| `B2_BUCKET_NAME` | Backblaze B2 bucket name |
+| `QSTUDIO_SERVICE_SECRET` | Must match `QSTUDIO_SERVICE_SECRET` in `backend/.env` |
+| At least one AI key | `GROQ_API_KEY`, `GEMINI_API_KEY`, etc. |
+
+**`iqm_service/.env`** (minimal):
+
+| Variable | Description |
+|----------|-------------|
+| `IQM_TOKEN` | Your IQM Resonance token (optional — mock devices work without it) |
+| `IQM_SERVICE_SECRET` | Must match `IQM_SERVICE_SECRET` in `backend/.env` |
+
+> **Shared secrets:** The `*_SERVICE_SECRET` values are symmetric keys — they must be identical between `backend/.env` and the corresponding microservice's `.env`. Generate them with: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+
+#### Wire microservices into the backend
+
+After starting the microservices, ensure your `backend/.env` has:
+
+```env
+QSTUDIO_SERVICE_URL=http://localhost:8080
+QSTUDIO_SERVICE_SECRET=<same-secret-as-qstudio_service/.env>
+
+QBOOK_SERVICE_SECRET=<same-secret-as-notebook_service/.env>
+
+IQM_SERVICE_URL=http://127.0.0.1:8082
+IQM_SERVICE_SECRET=<same-secret-as-iqm_service/.env>
+```
 
 ---
 
-##  License
+## 🌐 Live Demo Tunnel (One-Click)
+
+For live demos to external users, QxLabs includes a PowerShell script that creates instant Cloudflare Tunnels:
+
+```powershell
+# Make sure backend (port 8000) and frontend (port 5173) are already running, then:
+.\start-demo-tunnel.ps1
+```
+
+This will:
+1. Download `cloudflared.exe` if not present
+2. Create public HTTPS tunnels for both frontend and backend
+3. Auto-configure `frontend/.env` with the tunnel backend URL
+4. Print a shareable demo URL
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | React 19, TypeScript, Tailwind CSS v4, Shadcn UI, Three.js / React Three Fiber, Monaco Editor, Framer Motion, Recharts, XYFlow, Lucide Icons |
+| **Backend** | FastAPI (Python 3.11), Qiskit, Qiskit Aer, OpenQASM, APScheduler |
+| **Database & Auth** | MongoDB Atlas, Firebase Authentication |
+| **AI Gateway** | Multi-provider failover across Groq, Gemini, Mistral, NVIDIA NIM, Kimi, Z.AI + ChromaDB RAG embeddings (BAAI/bge-small-en-v1.5) |
+| **Microservices** | Docker, ipykernel, iqm-client, Playwright, Manim, edge-tts, ffmpeg |
+| **Storage** | Backblaze B2 (S3-compatible presigned URLs) |
+| **Deployment** | Vercel (frontend), FastAPI Cloud / Render (backend), Docker (microservices) |
+
+---
+
+## 🐛 Troubleshooting
+
+### Frontend shows a blank white page
+
+`verbatimModuleSyntax` is enabled in `tsconfig.json`. Make sure all type-only imports use `import type { ... }` syntax. Standard imports for types cause Vite/esbuild to drop them, resulting in runtime crashes.
+
+### `npm install` fails with peer dependency conflicts
+
+Always use the `--legacy-peer-deps` flag:
+
+```bash
+npm install --legacy-peer-deps
+```
+
+### Backend startup fails with MongoDB errors
+
+- Verify your `MONGODB_URI` in `backend/.env` is correct
+- Ensure your IP is whitelisted in MongoDB Atlas (Network Access → Add Current IP)
+- The server will still start with a warning — MongoDB-dependent features will be unavailable
+
+### Docker microservices can't connect to backend
+
+- Ensure the shared `*_SERVICE_SECRET` values match between `backend/.env` and each service's `.env`
+- On Windows, `localhost` inside Docker may not resolve to the host. Use `host.docker.internal` instead if needed
+
+### AI features return 503 errors
+
+- At least one AI provider API key must be set in `backend/.env`
+- Check the backend console for `[AI Gateway] all providers failed` — this tells you which providers were tried
+
+### 404 errors on page refresh (Vercel deployment)
+
+A `vercel.json` with SPA rewrite rules is already included in `frontend/`. Ensure it's present when deploying:
+
+```json
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+---
+
+## 🚢 Deployment Notes
+
+| Component | Platform | Notes |
+|-----------|----------|-------|
+| Frontend | **Vercel** | Set build command to `cd frontend && npm install --legacy-peer-deps && npm run build`. Output dir: `frontend/dist` |
+| Backend | **FastAPI Cloud / Render** | Ensure `requirements.txt` is at `backend/`. Set `APP_ENV=production` |
+| Microservices | **Docker (self-hosted)** | Use the root `docker-compose.yml` or deploy individually |
+
+---
+
+## 📄 License
+
 © 2026 QxLabs. All rights reserved.

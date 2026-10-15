@@ -72,3 +72,5 @@ backend/chroma_db/
 *firebase-adminsdk*.json
 backend/check_courses.py 
 llm_service/qrious-code-1.0/model.safetensors 
+tools/
+*.exe
