@@ -1,5 +1,12 @@
+import os
+
 import pytest
 from services.domain_guard_service import domain_guard_service
+
+# The guard is an AI call that allows everything when no provider answers, so without a key
+# these tests would check nothing (the "allow" cases would pass by accident).
+AI_KEYS = ("GROQ_API_KEY", "GEMINI_API_KEY", "MISTRAL_API_KEY", "NVIDIA_API_KEY", "KIMI_API_KEY", "Z_API_KEY")
+pytestmark = pytest.mark.skipif(not any(os.getenv(k) for k in AI_KEYS), reason="needs a real AI provider key")
 
 @pytest.mark.asyncio
 async def test_domain_guard_reject_unrelated():

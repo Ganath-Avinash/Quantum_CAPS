@@ -8,7 +8,7 @@ from typing import Optional
 from database import get_db
 import jwt
 
-router = APIRouter(prefix="/api/v1/auth", tags=["QxLabs Authentication"])
+router = APIRouter(prefix="/api/v1/auth", tags=["Qrious Authentication"])
 
 JWT_SECRET = os.getenv("JWT_SECRET", "qxlabs-jwt-secret-quantum-2026-auth-token")
 JWT_ALGORITHM = "HS256"

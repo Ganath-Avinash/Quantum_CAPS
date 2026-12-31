@@ -44,7 +44,7 @@ export const QxLabsNavbar: React.FC = () => {
           </div>
           <div className="flex items-center">
             <span className="text-base font-semibold tracking-tight text-zinc-950">
-              QxLabs
+              Qrious
             </span>
           </div>
         </Link>

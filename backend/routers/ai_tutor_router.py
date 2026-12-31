@@ -148,7 +148,7 @@ async def ask_ai(req: AiAskRequest, current_user: dict = Depends(get_optional_us
         )
         if classification.decision == "reject":
             return AiAskResponse(
-                answer="I'm focused on quantum computing and the circuit you're building in QxLabs. Ask me about quantum gates, circuits, algorithms, QASM, execution results, or quantum mechanics.",
+                answer="I'm focused on quantum computing and the circuit you're building in Qrious. Ask me about quantum gates, circuits, algorithms, QASM, execution results, or quantum mechanics.",
                 sources=[]
             )
         elif classification.decision == "ambiguous":

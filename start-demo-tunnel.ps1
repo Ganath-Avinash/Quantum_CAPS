@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Instantly hosts QxLabs via Cloudflare Tunnel for live demos to external users.
+    Instantly hosts Qrious via Cloudflare Tunnel for live demos to external users.
 #>
 
 $ErrorActionPreference = "Stop"
@@ -19,7 +19,7 @@ if (-not (Test-Path $cloudflaredPath)) {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "       QxLabs Instant Live Demo Tunnel Launcher           " -ForegroundColor Cyan
+Write-Host "       Qrious Instant Live Demo Tunnel Launcher           " -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 # 1. Check Backend
@@ -123,7 +123,7 @@ if (-not $frontendUrl) {
 
 Write-Host ""
 Write-Host "=================================================================" -ForegroundColor Green
-Write-Host "                QxLabs Demo is LIVE and Ready!                   " -ForegroundColor Green
+Write-Host "                Qrious Demo is LIVE and Ready!                   " -ForegroundColor Green
 Write-Host "=================================================================" -ForegroundColor Green
 Write-Host ""
 Write-Host "  Shareable Demo URL: " -NoNewline -ForegroundColor White

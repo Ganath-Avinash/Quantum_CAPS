@@ -1,5 +1,10 @@
-# QxLabs — Quantum Learning Sandbox
+# Qrious: Quantum Learning Platform
 
+**Learn quantum computing by building circuits, running them and seeing what happens to the qubit.**
+
+[Live site](https://qrious-three.vercel.app) · [Team repository](https://github.com/sarvan-2187/qrious) · [My role](#my-role)
+
+[![CI](https://github.com/Ganath-Avinash/Quantum_CAPS/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganath-Avinash/Quantum_CAPS/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
@@ -9,11 +14,13 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
 [![Docker](https://img.shields.io/badge/Docker-Microservices-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
 
-**QxLabs** is a modern, high-performance quantum computing sandbox designed for intuitive experimentation, simulation, and hardware dispatch. Design and simulate multi-qubit circuits with Qiskit Aer, dispatch jobs to real quantum processors via QRoute, and master quantum state mechanics with an interactive 3D Bloch sphere.
+**Qrious** lets you design multi-qubit circuits in the browser, simulate them with Qiskit Aer, send them to real quantum hardware through QRoute, and explore single-qubit states on a 3D Bloch sphere. It was built by a team of four for the Quant-A-Thon hackathon.
+
+> The live site is the team's deployment. This repository is my later copy, trimmed to five tools: Playground, QRoute, Bloch sphere, Gate library and Puzzles. It was called QxLabs for a while, so some file names and the demo login still use that name.
 
 ---
 
-## 🚀 The Three Pillars of QxLabs
+## The Three Pillars of Qrious
 
 ### 1. Quantum Playground (`/playground`)
 - **Drag-and-Drop Circuit Canvas:** Visual workspace to build multi-qubit quantum circuits using standard gates (H, X, Y, Z, S, T, Rx, Ry, Rz, CNOT, CZ, SWAP).
@@ -37,18 +44,30 @@
 
 ---
 
-## 🎯 Additional Features
+## Also in the app
 
-- **Quantum Gate Puzzles (`/puzzles`):** Interactive challenges testing quantum intuition (Match the Gate, State Target transformation).
-- **Quantum Gate Library (`/quantum-library`):** Complete reference encyclopedia detailing unitary matrices, Dirac bra-ket notations, formulas, and practical use cases.
-- **qBook Notebook (`/qbook`):** Multi-cell interactive Python & Qiskit notebook running over WebSockets against an isolated Jupyter kernel service.
-- **qStudio Engine:** AI-powered multimedia educational synthesis (presentation slides, Manim animations, podcasts, and source-grounded RAG).
-- **Algorithm Explorer (`/algorithms`):** Catalog of canonical quantum algorithms (Grover's, Shor's, etc.) with theory and interactive demos.
-- **Course Platform:** Full course management system with learner/educator roles, learning streaks, badges, XP, and roadmaps.
+- **Gate puzzles (`/puzzles`):** match the gate, or reach a target state.
+- **Gate library (`/quantum-library`):** matrices, Dirac notation, formulas and uses for each gate.
+
+**In the code, but not linked in this version's menu:** the qBook notebook (Python and Qiskit cells on an isolated Jupyter service), qStudio (slides, animations and podcasts made with AI), the algorithm explorer, and the course platform with streaks and badges.
+
+## My role
+
+[Ganath Avinash](https://github.com/Ganath-Avinash), one of four on the team. In the [team repository](https://github.com/sarvan-2187/qrious/commits?author=Ganath-Avinash) I built:
+
+- the **3D Bloch sphere** explorer, with GIF download
+- the first **daily gate puzzles**
+- **personal notes**, with Cornell-style downloads
+- **review reminders** and the notification bell
+- the **Pomodoro focus mode**
+
+In this repository I then made the trimmed five-tool version, with its own landing page, sign-in and one-click demo tunnel.
+
+**Team:** Ganath Avinash, N. Sarvan Kumar, Santhosh A and Rohith Subramanian N.
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 ```mermaid
 flowchart TB
@@ -76,10 +95,10 @@ flowchart TB
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
-QxLabs/
+Qrious/
 ├── frontend/                  # React 19 + Vite SPA (TypeScript, Tailwind, Shadcn UI)
 │   ├── src/
 │   │   ├── pages/             # Route-level page components
@@ -105,19 +124,19 @@ QxLabs/
 │   ├── .env.example           # Environment template (150 lines, fully documented)
 │   └── requirements.txt       # Python dependencies
 │
-├── qstudio_service/           # 🐳 Dockerized – Video/Audio/Slides/Manim render pipeline
+├── qstudio_service/           # Dockerized – Video/Audio/Slides/Manim render pipeline
 │   ├── Dockerfile
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   └── pipeline*.py           # Media generation pipelines
 │
-├── notebook_service/          # 🐳 Dockerized – Jupyter ipykernel runner for qBook
+├── notebook_service/          # Dockerized – Jupyter ipykernel runner for qBook
 │   ├── Dockerfile
 │   ├── docker-compose.yml
 │   ├── .env.example
 │   └── kernel_manager.py      # Kernel pool management
 │
-├── iqm_service/               # 🐳 Dockerized – IQM Resonance hardware adapter
+├── iqm_service/               # Dockerized – IQM Resonance hardware adapter
 │   ├── Dockerfile
 │   ├── docker-compose.yml
 │   ├── .env.example
@@ -130,7 +149,7 @@ QxLabs/
 
 ---
 
-## 💻 Prerequisites
+## Prerequisites
 
 Before setting up the project, ensure you have the following installed:
 
@@ -148,7 +167,7 @@ You'll also need accounts/credentials for:
 
 ---
 
-## ⚡ Quick Start (Local Setup)
+## Quick Start (Local Setup)
 
 ### Step 0 — Clone the Repository
 
@@ -358,9 +377,9 @@ IQM_SERVICE_SECRET=<same-secret-as-iqm_service/.env>
 
 ---
 
-## 🌐 Live Demo Tunnel (One-Click)
+## Live Demo Tunnel (One-Click)
 
-For live demos to external users, QxLabs includes a PowerShell script that creates instant Cloudflare Tunnels:
+For live demos to external users, Qrious includes a PowerShell script that creates instant Cloudflare Tunnels:
 
 ```powershell
 # Make sure backend (port 8000) and frontend (port 5173) are already running, then:
@@ -375,7 +394,7 @@ This will:
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technologies |
 |-------|-------------|
@@ -389,7 +408,23 @@ This will:
 
 ---
 
-## 🐛 Troubleshooting
+## Tests
+
+```bash
+# backend (set any MongoDB address: these tests do not connect to it)
+cd backend
+pip install -r requirements.txt pytest pytest-asyncio
+MONGODB_URI=mongodb://localhost:27017 LIVEKIT_API_KEY=test LIVEKIT_API_SECRET=test-secret-with-32-characters-ok python -m pytest tests
+
+# frontend: type-check and build
+cd frontend && npm ci --legacy-peer-deps && npm run build
+```
+
+Both run automatically on every push. The tests of the AI topic filter need a real AI key and are skipped without one.
+
+---
+
+## Troubleshooting
 
 ### Frontend shows a blank white page
 
@@ -431,7 +466,7 @@ A `vercel.json` with SPA rewrite rules is already included in `frontend/`. Ensur
 
 ---
 
-## 🚢 Deployment Notes
+## Deployment Notes
 
 | Component | Platform | Notes |
 |-----------|----------|-------|
@@ -441,6 +476,6 @@ A `vercel.json` with SPA rewrite rules is already included in `frontend/`. Ensur
 
 ---
 
-## 📄 License
+## Licence
 
-© 2026 QxLabs. All rights reserved.
+© 2026 the Qrious team. All rights reserved. No open-source licence has been agreed yet.

@@ -30,7 +30,7 @@ def init_firebase_optional():
 
 async def get_verified_user_payload(credentials: HTTPAuthorizationCredentials = Depends(security)) -> dict:
     """
-    Extracts the Bearer token, verifies it against QxLabs JWT secret,
+    Extracts the Bearer token, verifies it against Qrious JWT secret,
     and returns the decoded claims.
     """
     if not credentials or not credentials.credentials:
@@ -52,7 +52,7 @@ async def get_verified_user_payload(credentials: HTTPAuthorizationCredentials = 
             "role": "learner"
         }
 
-    # 1. Attempt native QxLabs JWT verification
+    # 1. Attempt native Qrious JWT verification
     try:
         decoded = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
         return decoded
