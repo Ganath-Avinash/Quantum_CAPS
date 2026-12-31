@@ -478,4 +478,4 @@ A `vercel.json` with SPA rewrite rules is already included in `frontend/`. Ensur
 
 ## Licence
 
-© 2026 the Qrious team. All rights reserved. No open-source licence has been agreed yet.
+[MIT](LICENSE)
