@@ -471,7 +471,7 @@ A `vercel.json` with SPA rewrite rules is already included in `frontend/`. Ensur
 | Component | Platform | Notes |
 |-----------|----------|-------|
 | Frontend | **Vercel** | Set build command to `cd frontend && npm install --legacy-peer-deps && npm run build`. Output dir: `frontend/dist` |
-| Backend | **FastAPI Cloud / Render** | Ensure `requirements.txt` is at `backend/`. Set `APP_ENV=production` |
+| Backend | **FastAPI Cloud / Render** | Ensure `requirements.txt` is at `backend/`. Set `APP_ENV=production` and `JWT_SECRET` (your own random value, see `backend/.env.example`). The server will not start without it |
 | Microservices | **Docker (self-hosted)** | Use the root `docker-compose.yml` or deploy individually |
 
 ---

@@ -1,17 +1,15 @@
-import os
 import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
+from auth import JWT_ALGORITHM, JWT_SECRET
 from database import get_db
 import jwt
 
 router = APIRouter(prefix="/api/v1/auth", tags=["Qrious Authentication"])
 
-JWT_SECRET = os.getenv("JWT_SECRET", "qxlabs-jwt-secret-quantum-2026-auth-token")
-JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_DAYS = 30
 
 def hash_password(password: str) -> str:
