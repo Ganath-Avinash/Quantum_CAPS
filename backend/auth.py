@@ -1,14 +1,34 @@
 import json
 import os
+import secrets
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from bson import ObjectId
 import jwt
+from app_env import IS_PRODUCTION
 from database import get_db
 
 security = HTTPBearer(auto_error=False)
 
-JWT_SECRET = os.getenv("JWT_SECRET", "qxlabs-jwt-secret-quantum-2026-auth-token")
+# This value was once the built-in default. It is public, so it must never sign anything again.
+_LEAKED_SECRET = "qxlabs-jwt-secret-quantum-2026-auth-token"
+
+
+def load_jwt_secret(value: str | None, is_production: bool) -> str:
+    """The key that signs logins. Whoever knows it can sign in as anyone, so there is no built-in default."""
+    value = (value or "").strip()
+    if value and value != _LEAKED_SECRET:
+        return value
+    if is_production:
+        raise RuntimeError(
+            "Set JWT_SECRET to your own random value. Create one with: "
+            'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+        )
+    print("[Auth] JWT_SECRET is not set: using a random one. Everyone is signed out when the server restarts.")
+    return secrets.token_urlsafe(48)
+
+
+JWT_SECRET = load_jwt_secret(os.getenv("JWT_SECRET"), IS_PRODUCTION)
 JWT_ALGORITHM = "HS256"
 
 # Optional Firebase fallback (only if credentials exist)
