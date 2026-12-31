@@ -210,11 +210,11 @@ def test_missing_api_key_excludes_provider_but_app_still_builds(monkeypatch):
 # Routing
 # --------------------------------------------------------------------------
 
-def test_code_task_routes_to_kimi_first():
+def test_code_task_routes_to_mistral_first():
     from ai.router import resolve_chain
     available = {"groq": object(), "gemini": object(), "kimi": object(), "mistral": object()}
     chain = resolve_chain(AITask.CODE, available)
-    assert chain[0].provider == "kimi"
+    assert chain[0].provider == "mistral"  # order set in ai/config.py for qBook's assistant
 
 
 def test_flashcards_task_uses_cheap_groq_model_override():

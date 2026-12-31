@@ -116,7 +116,7 @@ export const QxLabsLandingPage: React.FC = () => {
             Platform Capabilities
           </h2>
           <p className="text-3xl sm:text-4xl font-semibold text-zinc-950 tracking-tight mt-2">
-            The Three Pillars of QxLabs
+            The Three Pillars of Qrious
           </p>
           <p className="text-sm text-zinc-600 mt-3 max-w-xl mx-auto font-normal">
             Everything you need to experiment, simulate, visualize, and execute quantum algorithms in one place.
@@ -283,7 +283,7 @@ export const QxLabsLandingPage: React.FC = () => {
       <footer className="mt-auto border-t border-zinc-200 bg-white py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center sm:items-baseline gap-2">
-            <span className="font-semibold text-zinc-950 text-sm tracking-tight">QxLabs</span>
+            <span className="font-semibold text-zinc-950 text-sm tracking-tight">Qrious</span>
             <span className="text-xs text-zinc-500">— High-Performance Quantum Learning Sandbox</span>
           </div>
           <div className="text-xs text-zinc-500">

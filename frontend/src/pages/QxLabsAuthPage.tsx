@@ -64,7 +64,7 @@ export const QxLabsAuthPage: React.FC = () => {
       );
 
       await Promise.race([authPromise, timeoutPromise]);
-      toast.success(isSignup ? 'Account created successfully! Welcome to QxLabs.' : 'Welcome back to QxLabs!');
+      toast.success(isSignup ? 'Account created successfully! Welcome to Qrious.' : 'Welcome back to Qrious!');
       navigate('/playground');
     } catch (err: any) {
       const msg = err.response?.data?.detail || err.message || 'Authentication failed. Please try again.';
@@ -84,7 +84,7 @@ export const QxLabsAuthPage: React.FC = () => {
           </div>
           <div>
             <span className="text-base font-semibold tracking-tight text-zinc-950">
-              QxLabs
+              Qrious
             </span>
           </div>
         </Link>
@@ -102,7 +102,7 @@ export const QxLabsAuthPage: React.FC = () => {
           {/* Heading */}
           <div className="text-center mb-6">
             <h1 className="text-2xl font-semibold text-zinc-950 tracking-tight">
-              {isSignup ? 'Create your QxLabs Account' : 'Sign in to QxLabs'}
+              {isSignup ? 'Create your Qrious Account' : 'Sign in to Qrious'}
             </h1>
             <p className="text-xs text-zinc-500 mt-2">
               {isSignup
@@ -213,7 +213,7 @@ export const QxLabsAuthPage: React.FC = () => {
                   <span>Processing...</span>
                 </>
               ) : (
-                <span>{isSignup ? 'Create QxLabs Account' : 'Sign In'}</span>
+                <span>{isSignup ? 'Create Qrious Account' : 'Sign In'}</span>
               )}
             </button>
           </form>
@@ -237,7 +237,7 @@ export const QxLabsAuthPage: React.FC = () => {
 
       {/* Footer */}
       <footer className="w-full text-center py-6 text-xs text-zinc-500">
-        <span className="font-semibold text-zinc-800">QxLabs</span> — High-Performance Quantum Learning Sandbox · © 2026 copyrighted all rights reserved
+        <span className="font-semibold text-zinc-800">Qrious</span> — High-Performance Quantum Learning Sandbox · © 2026 copyrighted all rights reserved
       </footer>
     </div>
   );

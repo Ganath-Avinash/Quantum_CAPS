@@ -25,7 +25,7 @@ const queryClient = new QueryClient({
   },
 });
 
-// Protected Route Wrapper for QxLabs tools
+// Protected Route Wrapper for Qrious tools
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { currentUser, loading } = useAuth();
 
@@ -34,7 +34,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center text-cyan-400">
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-mono tracking-wider">LOADING QXLABS...</span>
+          <span className="text-xs font-mono tracking-wider">LOADING QRIOUS...</span>
         </div>
       </div>
     );
@@ -49,7 +49,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 export function App() {
   React.useEffect(() => {
-    document.title = 'QxLabs';
+    document.title = 'Qrious';
   }, []);
 
   return (

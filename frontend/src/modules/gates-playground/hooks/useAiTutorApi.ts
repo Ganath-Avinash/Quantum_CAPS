@@ -50,7 +50,7 @@ export const useAiTutorApi = () => {
       console.warn('Backend AI ask unavailable, falling back to local quantum knowledge engine:', err);
       return {
         answer: clientSideQuantumFallback(question, circuit_context),
-        sources: ['QxLabs Quantum Physics Engine']
+        sources: ['Qrious Quantum Physics Engine']
       };
     } finally {
       setLoading(false);
